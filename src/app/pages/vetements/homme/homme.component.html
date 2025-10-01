@@ -1,0 +1,438 @@
+<!-- Main Content -->
+<main class="flex-grow">
+  <!-- Page Header -->
+  <div class="bg-gray-100 py-8">
+      <div class="container mx-auto px-4">
+          <h1 class="text-3xl font-bold text-gray-800">Vêtements Hommes</h1>
+          <div class="flex items-center text-sm text-gray-500 mt-2">
+              <a href="index.html" class="hover:text-rose-500 transition">Accueil</a>
+              <span class="mx-2">/</span>
+              <a href="#" class="hover:text-rose-500 transition">Vêtements</a>
+              <span class="mx-2">/</span>
+              <span class="text-gray-700">Hommes</span>
+          </div>
+      </div>
+  </div>
+
+  <!-- Products Section -->
+  <section class="py-12">
+      <div class="container mx-auto px-4">
+          <div class="flex flex-col lg:flex-row">
+              <!-- Sidebar Filters -->
+              <div class="lg:w-1/4 mb-8 lg:mb-0 lg:pr-8">
+                  <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                      <h2 class="text-lg font-bold text-gray-800 mb-4">Filtres</h2>
+
+                      <!-- Categories -->
+                      <div class="mb-6">
+                          <h3 class="font-medium text-gray-800 mb-3">Catégories</h3>
+                          <div *ngFor="let category of categories" class="space-y-2">
+                              <label class="flex items-center">
+                                  <input type="checkbox" class="h-4 w-4 text-rose-500 focus:ring-rose-500 border-gray-300 rounded">
+                                  <span class="ml-2 text-gray-600">{{ category.name }} ({{ category.product_count }})</span>
+                              </label>
+                          </div>
+                      </div>
+
+                      <!-- Price Range -->
+                      <div class="mb-6">
+                          <h3 class="font-medium text-gray-800 mb-3">Prix</h3>
+                          <div class="space-y-2">
+                              <label class="flex items-center">
+                                  <input type="checkbox" class="h-4 w-4 text-rose-500 focus:ring-rose-500 border-gray-300 rounded">
+                                  <span class="ml-2 text-gray-600">Moins de 20€</span>
+                              </label>
+                              <label class="flex items-center">
+                                  <input type="checkbox" class="h-4 w-4 text-rose-500 focus:ring-rose-500 border-gray-300 rounded">
+                                  <span class="ml-2 text-gray-600">20€ - 50€</span>
+                              </label>
+                              <label class="flex items-center">
+                                  <input type="checkbox" class="h-4 w-4 text-rose-500 focus:ring-rose-500 border-gray-300 rounded">
+                                  <span class="ml-2 text-gray-600">50€ - 100€</span>
+                              </label>
+                              <label class="flex items-center">
+                                  <input type="checkbox" class="h-4 w-4 text-rose-500 focus:ring-rose-500 border-gray-300 rounded">
+                                  <span class="ml-2 text-gray-600">Plus de 100€</span>
+                              </label>
+                          </div>
+                      </div>
+
+                      <!-- Sizes -->
+                      <div class="mb-6">
+                          <h3 class="font-medium text-gray-800 mb-3">Tailles</h3>
+                          <div class="flex flex-wrap gap-2">
+                              <button class="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center text-gray-600 hover:border-rose-500 hover:text-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500">XS</button>
+                              <button class="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center text-gray-600 hover:border-rose-500 hover:text-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500">S</button>
+                              <button class="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center text-gray-600 hover:border-rose-500 hover:text-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500">M</button>
+                              <button class="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center text-gray-600 hover:border-rose-500 hover:text-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500">L</button>
+                              <button class="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center text-gray-600 hover:border-rose-500 hover:text-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500">XL</button>
+                              <button class="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center text-gray-600 hover:border-rose-500 hover:text-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500">XXL</button>
+                          </div>
+                      </div>
+
+                      <!-- Colors -->
+                      <div class="mb-6">
+                          <h3 class="font-medium text-gray-800 mb-3">Couleurs</h3>
+                          <div class="flex flex-wrap gap-2">
+                              <button class="w-8 h-8 bg-black rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                              <button class="w-8 h-8 bg-white rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                              <button class="w-8 h-8 bg-gray-500 rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                              <button class="w-8 h-8 bg-red-500 rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                              <button class="w-8 h-8 bg-blue-500 rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                              <button class="w-8 h-8 bg-green-500 rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                              <button class="w-8 h-8 bg-yellow-500 rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                              <button class="w-8 h-8 bg-purple-500 rounded-full border-2 border-gray-300 hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500"></button>
+                          </div>
+                      </div>
+
+                      <!-- Apply Filters Button -->
+                      <button class="w-full bg-rose-500 hover:bg-rose-600 text-white font-medium py-2 px-4 rounded-lg transition">
+                          Appliquer les filtres
+                      </button>
+                  </div>
+              </div>
+
+              <!-- Products Grid -->
+              <div class="lg:w-3/4">
+                  <!-- Sorting and View Options -->
+                  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 bg-white p-4 rounded-lg shadow-sm">
+                      <div class="mb-4 md:mb-0">
+                          <p class="text-gray-600">Affichage de <span class="font-medium">1-12</span> sur <span class="font-medium">48</span> produits</p>
+                      </div>
+                      <div class="flex items-center">
+                          <label for="sort" class="text-gray-600 mr-2">Trier par:</label>
+                          <select id="sort" class="border border-gray-300 rounded-md py-1 px-3 focus:ring-2 focus:ring-rose-500 focus:border-rose-500">
+                              <option>Popularité</option>
+                              <option>Prix: croissant</option>
+                              <option>Prix: décroissant</option>
+                              <option>Nouveautés</option>
+                          </select>
+                      </div>
+                  </div>
+
+                  <!-- Products -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <!-- Product 1 -->
+                      <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+                          <div class="relative">
+                              <img src="https://via.placeholder.com/300x400" alt="T-shirt homme bleu" class="w-full h-80 object-cover">
+                              <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <button class="bg-white text-gray-800 hover:bg-rose-500 hover:text-white py-2 px-4 rounded-full font-medium transition transform -translate-y-2 group-hover:translate-y-0">
+                                      Aperçu rapide
+                                  </button>
+                              </div>
+                              <div class="absolute top-2 left-2">
+                                  <span class="bg-rose-500 text-white text-xs font-bold px-2 py-1 rounded">-20%</span>
+                              </div>
+                          </div>
+                          <div class="p-4">
+                              <h3 class="text-gray-800 font-medium mb-2">T-shirt col rond coupe slim</h3>
+                              <div class="flex items-center mb-2">
+                                  <div class="flex text-yellow-400">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                  </div>
+                                  <span class="text-gray-500 text-xs ml-1">(42)</span>
+                              </div>
+                              <div class="flex justify-between items-center">
+                                  <div>
+                                      <span class="text-gray-400 line-through text-sm">29,99 €</span>
+                                      <span class="text-rose-500 font-bold ml-1">23,99 €</span>
+                                  </div>
+                                  <button class="text-gray-500 hover:text-rose-500 transition">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                      </svg>
+                                  </button>
+                              </div>
+                              <button class="mt-3 w-full bg-gray-800 hover:bg-rose-500 text-white font-medium py-2 px-4 rounded-lg transition">
+                                  Ajouter au panier
+                              </button>
+                          </div>
+                      </div>
+
+                      <!-- Product 2 -->
+                      <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+                          <div class="relative">
+                              <img src="https://via.placeholder.com/300x400" alt="Chemise homme blanche" class="w-full h-80 object-cover">
+                              <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <button class="bg-white text-gray-800 hover:bg-rose-500 hover:text-white py-2 px-4 rounded-full font-medium transition transform -translate-y-2 group-hover:translate-y-0">
+                                      Aperçu rapide
+                                  </button>
+                              </div>
+                          </div>
+                          <div class="p-4">
+                              <h3 class="text-gray-800 font-medium mb-2">Chemise Oxford coupe classique</h3>
+                              <div class="flex items-center mb-2">
+                                  <div class="flex text-yellow-400">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                  </div>
+                                  <span class="text-gray-500 text-xs ml-1">(36)</span>
+                              </div>
+                              <div class="flex justify-between items-center">
+                                  <div>
+                                      <span class="text-gray-800 font-bold">45,99 €</span>
+                                  </div>
+                                  <button class="text-gray-500 hover:text-rose-500 transition">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                      </svg>
+                                  </button>
+                              </div>
+                              <button class="mt-3 w-full bg-gray-800 hover:bg-rose-500 text-white font-medium py-2 px-4 rounded-lg transition">
+                                  Ajouter au panier
+                              </button>
+                          </div>
+                      </div>
+
+                      <!-- Product 3 -->
+                      <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+                          <div class="relative">
+                              <img src="https://via.placeholder.com/300x400" alt="Jean homme slim" class="w-full h-80 object-cover">
+                              <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <button class="bg-white text-gray-800 hover:bg-rose-500 hover:text-white py-2 px-4 rounded-full font-medium transition transform -translate-y-2 group-hover:translate-y-0">
+                                      Aperçu rapide
+                                  </button>
+                              </div>
+                              <div class="absolute top-2 left-2">
+                                  <span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">Nouveau</span>
+                              </div>
+                          </div>
+                          <div class="p-4">
+                              <h3 class="text-gray-800 font-medium mb-2">Jean slim stretch confort</h3>
+                              <div class="flex items-center mb-2">
+                                  <div class="flex text-yellow-400">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                  </div>
+                                  <span class="text-gray-500 text-xs ml-1">(28)</span>
+                              </div>
+                              <div class="flex justify-between items-center">
+                                  <div>
+                                      <span class="text-gray-800 font-bold">59,99 €</span>
+                                  </div>
+                                  <button class="text-gray-500 hover:text-rose-500 transition">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                      </svg>
+                                  </button>
+                              </div>
+                              <button class="mt-3 w-full bg-gray-800 hover:bg-rose-500 text-white font-medium py-2 px-4 rounded-lg transition">
+                                  Ajouter au panier
+                              </button>
+                          </div>
+                      </div>
+
+                      <!-- Product 4 -->
+                      <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+                          <div class="relative">
+                              <img src="https://via.placeholder.com/300x400" alt="Pull homme gris" class="w-full h-80 object-cover">
+                              <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <button class="bg-white text-gray-800 hover:bg-rose-500 hover:text-white py-2 px-4 rounded-full font-medium transition transform -translate-y-2 group-hover:translate-y-0">
+                                      Aperçu rapide
+                                  </button>
+                              </div>
+                          </div>
+                          <div class="p-4">
+                              <h3 class="text-gray-800 font-medium mb-2">Pull en laine mérinos col V</h3>
+                              <div class="flex items-center mb-2">
+                                  <div class="flex text-yellow-400">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                  </div>
+                                  <span class="text-gray-500 text-xs ml-1">(52)</span>
+                              </div>
+                              <div class="flex justify-between items-center">
+                                  <div>
+                                      <span class="text-gray-800 font-bold">79,99 €</span>
+                                  </div>
+                                  <button class="text-gray-500 hover:text-rose-500 transition">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                      </svg>
+                                  </button>
+                              </div>
+                              <button class="mt-3 w-full bg-gray-800 hover:bg-rose-500 text-white font-medium py-2 px-4 rounded-lg transition">
+                                  Ajouter au panier
+                              </button>
+                          </div>
+                      </div>
+
+                      <!-- Product 5 -->
+                      <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+                          <div class="relative">
+                              <img src="https://via.placeholder.com/300x400" alt="Veste homme noire" class="w-full h-80 object-cover">
+                              <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <button class="bg-white text-gray-800 hover:bg-rose-500 hover:text-white py-2 px-4 rounded-full font-medium transition transform -translate-y-2 group-hover:translate-y-0">
+                                      Aperçu rapide
+                                  </button>
+                              </div>
+                              <div class="absolute top-2 left-2">
+                                  <span class="bg-rose-500 text-white text-xs font-bold px-2 py-1 rounded">-15%</span>
+                              </div>
+                          </div>
+                          <div class="p-4">
+                              <h3 class="text-gray-800 font-medium mb-2">Veste légère imperméable</h3>
+                              <div class="flex items-center mb-2">
+                                  <div class="flex text-yellow-400">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                  </div>
+                                  <span class="text-gray-500 text-xs ml-1">(34)</span>
+                              </div>
+                              <div class="flex justify-between items-center">
+                                  <div>
+                                      <span class="text-gray-400 line-through text-sm">89,99 €</span>
+                                      <span class="text-rose-500 font-bold ml-1">76,49 €</span>
+                                  </div>
+                                  <button class="text-gray-500 hover:text-rose-500 transition">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                      </svg>
+                                  </button>
+                              </div>
+                              <button class="mt-3 w-full bg-gray-800 hover:bg-rose-500 text-white font-medium py-2 px-4 rounded-lg transition">
+                                  Ajouter au panier
+                              </button>
+                          </div>
+                      </div>
+
+                      <!-- Product 6 -->
+                      <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+                          <div class="relative">
+                              <img src="https://via.placeholder.com/300x400" alt="Pantalon chino homme" class="w-full h-80 object-cover">
+                              <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <button class="bg-white text-gray-800 hover:bg-rose-500 hover:text-white py-2 px-4 rounded-full font-medium transition transform -translate-y-2 group-hover:translate-y-0">
+                                      Aperçu rapide
+                                  </button>
+                              </div>
+                          </div>
+                          <div class="p-4">
+                              <h3 class="text-gray-800 font-medium mb-2">Pantalon chino slim fit</h3>
+                              <div class="flex items-center mb-2">
+                                  <div class="flex text-yellow-400">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                      </svg>
+                                  </div>
+                                  <span class="text-gray-500 text-xs ml-1">(19)</span>
+                              </div>
+                              <div class="flex justify-between items-center">
+                                  <div>
+                                      <span class="text-gray-800 font-bold">49,99 €</span>
+                                  </div>
+                                  <button class="text-gray-500 hover:text-rose-500 transition">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                      </svg>
+                                  </button>
+                              </div>
+                              <button class="mt-3 w-full bg-gray-800 hover:bg-rose-500 text-white font-medium py-2 px-4 rounded-lg transition">
+                                  Ajouter au panier
+                              </button>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Pagination -->
+                  <div class="mt-12 flex justify-center">
+                      <nav class="flex items-center">
+                          <a href="#" class="px-3 py-1 rounded-md text-gray-600 hover:text-rose-500 transition">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                  <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                              </svg>
+                          </a>
+                          <a href="#" class="px-3 py-1 rounded-md bg-rose-500 text-white font-medium">1</a>
+                          <a href="#" class="px-3 py-1 rounded-md text-gray-600 hover:text-rose-500 transition">2</a>
+                          <a href="#" class="px-3 py-1 rounded-md text-gray-600 hover:text-rose-500 transition">3</a>
+                          <a href="#" class="px-3 py-1 rounded-md text-gray-600 hover:text-rose-500 transition">4</a>
+                          <a href="#" class="px-3 py-1 rounded-md text-gray-600 hover:text-rose-500 transition">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                              </svg>
+                          </a>
+                      </nav>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+</main>

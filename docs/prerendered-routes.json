@@ -1,0 +1,29 @@
+{
+  "routes": {
+<<<<<<< HEAD
+    "/moda-style": {},
+    "/moda-style/about": {},
+    "/moda-style/contact": {},
+    "/moda-style/enfants": {},
+    "/moda-style/femmes": {},
+    "/moda-style/hommes": {},
+    "/moda-style/login": {},
+    "/moda-style/panier": {},
+    "/moda-style/promotion": {},
+    "/moda-style/register": {},
+    "/moda-style/single": {}
+=======
+    "/": {},
+    "/about": {},
+    "/contact": {},
+    "/enfants": {},
+    "/femmes": {},
+    "/hommes": {},
+    "/login": {},
+    "/panier": {},
+    "/promotion": {},
+    "/register": {},
+    "/single": {}
+>>>>>>> b20adbf (Ajout du dossier docs)
+  }
+}
